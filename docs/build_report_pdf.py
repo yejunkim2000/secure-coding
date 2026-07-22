@@ -14,8 +14,10 @@ from reportlab.lib.styles import getSampleStyleSheet, ParagraphStyle
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.platypus import (
-    SimpleDocTemplate, Paragraph, Spacer, Preformatted, Table, TableStyle, HRFlowable
+    SimpleDocTemplate, Paragraph, Spacer, Preformatted, Table, TableStyle, HRFlowable,
+    Image, KeepTogether
 )
+from reportlab.lib.utils import ImageReader
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 MD_PATH = os.path.join(HERE, "REPORT.md")
@@ -41,6 +43,8 @@ CODE = ParagraphStyle("code", parent=BODY, fontName="Malgun", fontSize=8, leadin
                       textColor=colors.HexColor("#111827"))
 CELL = ParagraphStyle("cell", parent=BODY, fontSize=8.5, leading=12, spaceAfter=0)
 CELLH = ParagraphStyle("cellh", parent=CELL, fontName="Malgun-Bold", textColor=colors.white)
+CAPTION = ParagraphStyle("caption", parent=BODY, fontSize=8.5, leading=11, alignment=1,
+                         textColor=colors.HexColor("#6b7280"), spaceBefore=2, spaceAfter=10)
 
 
 def inline(text: str) -> str:
@@ -74,6 +78,20 @@ def build_table(rows):
         ("BOTTOMPADDING", (0, 0), (-1, -1), 3),
     ]))
     return t
+
+
+def build_image(path: str, alt: str):
+    full = path if os.path.isabs(path) else os.path.join(HERE, path)
+    iw, ih = ImageReader(full).getSize()
+    avail = A4[0] - 40 * mm
+    target_w = min(avail, 140 * mm)
+    target_h = target_w * ih / iw
+    img = Image(full, width=target_w, height=target_h)
+    img.hAlign = "CENTER"
+    parts = [img]
+    if alt:
+        parts.append(Paragraph(inline(alt), CAPTION))
+    return KeepTogether(parts)
 
 
 def parse(md: str):
@@ -111,6 +129,12 @@ def parse(md: str):
         stripped = line.strip()
         if not stripped:
             story.append(Spacer(1, 3))
+            i += 1
+            continue
+
+        img_match = re.match(r"^!\[(.*?)\]\((.*?)\)$", stripped)
+        if img_match:
+            story.append(build_image(img_match.group(2), img_match.group(1)))
             i += 1
             continue
 
