@@ -24,6 +24,22 @@ Flask + Flask-SocketIO + SQLite 스택으로, 과제의 최소 요구사항을 �
 | 신고 및 자동 차단 | `/report` (상품 N회→차단, 사용자 N회→휴면) |
 | 관리자 페이지 | `/admin` (사용자·상품·신고 관리) |
 
+## 화면 스크린샷
+
+| 로그인 | 대시보드(상품 목록) |
+|---|---|
+| ![로그인](docs/screenshots/01_login.png) | ![대시보드](docs/screenshots/02_dashboard.png) |
+
+| 상품 상세 (소유자 전용 버튼) | 지갑 · 송금 · 거래내역 |
+|---|---|
+| ![상품 상세](docs/screenshots/03_product_detail.png) | ![지갑](docs/screenshots/04_wallet.png) |
+
+| 실시간 채팅 (Socket.IO) | 관리자 대시보드 |
+|---|---|
+| ![채팅](docs/screenshots/05_chat.png) | ![관리자](docs/screenshots/06_admin.png) |
+
+> 스크린샷은 `python docs/capture_screenshots.py`(Playwright)로 로컬 서버를 캡처해 생성합니다.
+
 ## 환경 설정 및 실행 방법
 
 ### 방법 A. conda (강의 환경과 동일)
