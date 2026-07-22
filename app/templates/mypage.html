@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}마이페이지{% endblock %}
+{% block content %}
+<section class="card">
+  <h2>마이페이지</h2>
+  <p><strong>아이디:</strong> {{ current_user.username }}</p>
+  <p><strong>잔액:</strong> {{ '{:,}'.format(current_user.balance) }}원</p>
+  <p><strong>내 사용자 ID:</strong> <code>{{ current_user.id }}</code></p>
+</section>
+
+<section class="card">
+  <h3>소개글 수정</h3>
+  <form method="post" action="{{ url_for('auth.update_profile') }}">
+    {{ profile_form.hidden_tag() }}
+    {{ profile_form.bio(class="input", rows="4", maxlength="500") }}
+    {% for e in profile_form.bio.errors %}<p class="field-error">{{ e }}</p>{% endfor %}
+    {{ profile_form.submit(class="btn") }}
+  </form>
+</section>
+
+<section class="card">
+  <h3>비밀번호 변경</h3>
+  <form method="post" action="{{ url_for('auth.change_password') }}">
+    {{ password_form.hidden_tag() }}
+    <label>{{ password_form.current_password.label }}</label>
+    {{ password_form.current_password(class="input", autocomplete="current-password") }}
+    <label>{{ password_form.new_password.label }}</label>
+    {{ password_form.new_password(class="input", autocomplete="new-password") }}
+    <label>{{ password_form.confirm.label }}</label>
+    {{ password_form.confirm(class="input", autocomplete="new-password") }}
+    {{ password_form.submit(class="btn") }}
+  </form>
+</section>
+{% endblock %}

@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block title %}지갑{% endblock %}
+{% block content %}
+<section class="card">
+  <h2>내 지갑</h2>
+  <p class="balance">{{ '{:,}'.format(current_user.balance) }}원</p>
+</section>
+
+<div class="two-col">
+  <section class="card">
+    <h3>충전 (시뮬레이션)</h3>
+    <form method="post" action="{{ url_for('transfer.deposit') }}">
+      {{ deposit_form.hidden_tag() }}
+      {{ deposit_form.amount(class="input", min="1") }}
+      {% for e in deposit_form.amount.errors %}<p class="field-error">{{ e }}</p>{% endfor %}
+      {{ deposit_form.submit(class="btn") }}
+    </form>
+  </section>
+
+  <section class="card">
+    <h3>송금</h3>
+    <form method="post" action="{{ url_for('transfer.transfer') }}">
+      {{ transfer_form.hidden_tag() }}
+      <label>{{ transfer_form.to_username.label }}</label>
+      {{ transfer_form.to_username(class="input", maxlength="32") }}
+      <label>{{ transfer_form.amount.label }}</label>
+      {{ transfer_form.amount(class="input", min="1") }}
+      <label>{{ transfer_form.memo.label }}</label>
+      {{ transfer_form.memo(class="input", maxlength="200") }}
+      {{ transfer_form.submit(class="btn") }}
+    </form>
+  </section>
+</div>
+
+<section class="card">
+  <h3>거래 내역</h3>
+  {% if txns %}
+    <table class="table">
+      <thead><tr><th>일시</th><th>구분</th><th>상대</th><th>금액</th><th>메모</th></tr></thead>
+      <tbody>
+        {% for t in txns %}
+          <tr>
+            <td>{{ t.created_at.strftime('%Y-%m-%d %H:%M') }}</td>
+            {% if t.sender_id == current_user.id %}
+              <td><span class="badge badge-danger">출금</span></td>
+              <td>{{ names.get(t.receiver_id, '알수없음') }}</td>
+              <td>-{{ '{:,}'.format(t.amount) }}원</td>
+            {% else %}
+              <td><span class="badge badge-ok">입금</span></td>
+              <td>{{ names.get(t.sender_id, '알수없음') }}</td>
+              <td>+{{ '{:,}'.format(t.amount) }}원</td>
+            {% endif %}
+            <td>{{ t.memo }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% else %}
+    <p class="muted">거래 내역이 없습니다.</p>
+  {% endif %}
+</section>
+{% endblock %}

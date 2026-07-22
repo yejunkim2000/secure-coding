@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}{{ '상품 수정' if mode == 'edit' else '상품 등록' }}{% endblock %}
+{% block content %}
+<section class="card narrow">
+  <h2>{{ '상품 수정' if mode == 'edit' else '상품 등록' }}</h2>
+  <form method="post" enctype="multipart/form-data" novalidate>
+    {{ form.hidden_tag() }}
+    <label>{{ form.title.label }}</label>
+    {{ form.title(class="input", maxlength="120") }}
+    {% for e in form.title.errors %}<p class="field-error">{{ e }}</p>{% endfor %}
+
+    <label>{{ form.description.label }}</label>
+    {{ form.description(class="input", rows="5", maxlength="2000") }}
+    {% for e in form.description.errors %}<p class="field-error">{{ e }}</p>{% endfor %}
+
+    <label>{{ form.price.label }}</label>
+    {{ form.price(class="input", min="0") }}
+    {% for e in form.price.errors %}<p class="field-error">{{ e }}</p>{% endfor %}
+
+    <label>{{ form.image.label }}</label>
+    {{ form.image(class="input", accept="image/*") }}
+    {% for e in form.image.errors %}<p class="field-error">{{ e }}</p>{% endfor %}
+    {% if mode == 'edit' and product and product.image_filename %}
+      <p class="hint">현재 이미지가 등록되어 있습니다. 새 파일을 올리면 교체됩니다.</p>
+    {% endif %}
+
+    {{ form.submit(class="btn") }}
+  </form>
+</section>
+{% endblock %}

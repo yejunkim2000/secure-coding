@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}신고{% endblock %}
+{% block content %}
+<section class="card narrow">
+  <h2>신고하기</h2>
+  <p class="hint">부적절한 상품이나 사용자를 신고할 수 있습니다. 일정 횟수 이상 신고되면 자동으로 차단/휴면 처리됩니다.</p>
+  <form method="post" novalidate>
+    {{ form.hidden_tag() }}
+    <label>{{ form.target_type.label }}</label>
+    {{ form.target_type(class="input") }}
+
+    <label>{{ form.target_id.label }}</label>
+    {{ form.target_id(class="input", maxlength="32") }}
+    {% for e in form.target_id.errors %}<p class="field-error">{{ e }}</p>{% endfor %}
+
+    <label>{{ form.reason.label }}</label>
+    {{ form.reason(class="input", rows="4", maxlength="500") }}
+    {% for e in form.reason.errors %}<p class="field-error">{{ e }}</p>{% endfor %}
+
+    {{ form.submit(class="btn") }}
+  </form>
+</section>
+{% endblock %}

@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}{{ product.title }}{% endblock %}
+{% block content %}
+<section class="card">
+  {% if product.is_blocked %}<p class="flash flash-danger">신고 누적으로 차단된 상품입니다.</p>{% endif %}
+  {% if product.is_sold %}<p class="flash flash-warning">판매 완료된 상품입니다.</p>{% endif %}
+
+  {% if product.image_filename %}
+    <img class="detail-img" src="{{ url_for('static', filename='uploads/' ~ product.image_filename) }}" alt="상품 이미지">
+  {% endif %}
+  <h2>{{ product.title }}</h2>
+  <p class="product-price big">{{ '{:,}'.format(product.price) }}원</p>
+  <p class="desc">{{ product.description }}</p>
+  <p class="muted">
+    판매자:
+    <a href="{{ url_for('auth.user_profile', user_id=product.seller_id) }}">{{ product.seller.username }}</a>
+  </p>
+
+  <div class="actions">
+    {% if product.seller_id == current_user.id %}
+      <a class="btn" href="{{ url_for('products.edit_product', product_id=product.id) }}">수정</a>
+      {% if not product.is_sold %}
+      <form method="post" action="{{ url_for('products.mark_sold', product_id=product.id) }}" class="inline">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button class="btn btn-outline" type="submit">판매완료</button>
+      </form>
+      {% endif %}
+      <form method="post" action="{{ url_for('products.delete_product', product_id=product.id) }}" class="inline"
+            onsubmit="return confirm('정말 삭제하시겠습니까?');">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button class="btn btn-danger" type="submit">삭제</button>
+      </form>
+    {% else %}
+      <a class="btn" href="{{ url_for('chat.direct_chat', user_id=product.seller_id) }}">판매자와 대화</a>
+      <a class="btn btn-outline" href="{{ url_for('reports.report', target_type='product', target_id=product.id) }}">신고</a>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

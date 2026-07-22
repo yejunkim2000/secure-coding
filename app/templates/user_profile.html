@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}{{ user.username }} 프로필{% endblock %}
+{% block content %}
+<section class="card">
+  <h2>{{ user.username }}</h2>
+  {% if not user.is_active_account %}<p class="flash flash-warning">휴면 계정</p>{% endif %}
+  <p class="muted">{{ user.bio or "소개글이 없습니다." }}</p>
+  {% if user.id != current_user.id %}
+    <div class="actions">
+      <a class="btn" href="{{ url_for('chat.direct_chat', user_id=user.id) }}">1:1 채팅</a>
+      <a class="btn btn-outline" href="{{ url_for('reports.report', target_type='user', target_id=user.id) }}">신고</a>
+    </div>
+  {% endif %}
+</section>
+{% endblock %}

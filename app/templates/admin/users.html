@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}사용자 관리{% endblock %}
+{% block content %}
+<section>
+  <h2>사용자 관리</h2>
+  <table class="table">
+    <thead><tr><th>아이디</th><th>관리자</th><th>상태</th><th>잔액</th><th>가입일</th><th></th></tr></thead>
+    <tbody>
+      {% for u in users %}
+        <tr>
+          <td>{{ u.username }}</td>
+          <td>{{ 'O' if u.is_admin else '' }}</td>
+          <td>{% if u.is_active_account %}<span class="badge badge-ok">활성</span>{% else %}<span class="badge badge-danger">휴면</span>{% endif %}</td>
+          <td>{{ '{:,}'.format(u.balance) }}원</td>
+          <td>{{ u.created_at.strftime('%Y-%m-%d') }}</td>
+          <td>
+            {% if not u.is_admin %}
+            <form method="post" action="{{ url_for('admin.toggle_user', user_id=u.id) }}" class="inline">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+              <button class="btn btn-small" type="submit">{{ '휴면해제' if not u.is_active_account else '휴면처리' }}</button>
+            </form>
+            {% endif %}
+          </td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endblock %}

@@ -1,0 +1,26 @@
+번호,점검 항목,관련 취약점(CWE),구현 위치,충족 여부
+1,비밀번호를 평문이 아닌 해시로 저장하는가,CWE-256,app/models.py set_password (PBKDF2),O
+2,SECRET_KEY를 소스에 하드코딩하지 않고 환경변수로 주입하는가,CWE-798,config.py,O
+3,모든 상태변경 요청에 CSRF 토큰을 검증하는가,CWE-352,Flask-WTF CSRFProtect / 모든 form,O
+4,세션 쿠키에 HttpOnly/SameSite/Secure 플래그를 적용하는가,CWE-614/CWE-1004,config.py,O
+5,로그인 성공 시 세션 ID를 재발급(고정 방지)하는가,CWE-384,Flask-Login login_user + session_protection,O
+6,로그인 실패 시 계정 존재 여부를 노출하지 않는가,CWE-203,app/auth.py login,O
+7,무차별 대입을 막기 위한 로그인 시도 제한/잠금이 있는가,CWE-307,app/auth.py + Flask-Limiter,O
+8,SQL 인젝션을 방지하기 위해 파라미터 바인딩/ORM을 쓰는가,CWE-89,app/models.py (SQLAlchemy ORM),O
+9,저장/출력 시 XSS를 방지하는가(자동 이스케이프+입력 정제),CWE-79,Jinja2 autoescape + bleach sanitize_text,O
+10,타인 리소스 접근(IDOR)을 막는 소유권 검사가 있는가,CWE-639,products.py/admin.py 소유권 체크,O
+11,권한이 필요한 기능에 인가 검사를 하는가,CWE-862,login_required/admin_required,O
+12,관리자 권한이 일반 가입 경로로 획득 불가능한가,CWE-269,app/__init__ bootstrap only,O
+13,파일 업로드 시 확장자/매직바이트/크기를 검증하는가,CWE-434,products.py _save_image + MAX_CONTENT_LENGTH,O
+14,업로드 파일명을 서버에서 무작위 생성하는가(경로 조작 방지),CWE-22,products.py uuid 파일명,O
+15,입력값 길이/형식/범위를 서버측에서 검증하는가,CWE-20,app/forms.py 검증자,O
+16,송금이 원자적이고 잔액 음수/경쟁조건을 방지하는가,CWE-362,transfer.py with_for_update 트랜잭션,O
+17,자기 자신 송금/신고를 차단하는가,비즈니스 로직,transfer.py/reports.py,O
+18,오픈 리다이렉트를 차단하는가,CWE-601,app/auth.py next_url 검증,O
+19,에러 발생 시 스택트레이스/내부정보를 노출하지 않는가,CWE-209,app/__init__ errorhandler + DEBUG off,O
+20,보안 응답 헤더(CSP/XFO/nosniff 등)를 설정하는가,CWE-693,app/security.py apply_security_headers,O
+21,WebSocket(채팅) 메시지에 인증/정제/속도제한을 적용하는가,CWE-306,app/chat.py 핸들러,O
+22,신고 누적 시 상품 차단/사용자 휴면이 자동 적용되는가,비즈니스 로직,reports.py _apply_moderation,O
+23,비밀번호 변경 시 현재 비밀번호를 확인하는가,CWE-620,app/auth.py change_password,O
+24,프로덕션에서 DEBUG를 비활성화하는가,CWE-489,config.py ProductionConfig,O
+25,비밀번호 정책(길이/복잡도)을 강제하는가,CWE-521,app/security.py validate_password_strength,O

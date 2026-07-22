@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}환영합니다{% endblock %}
+{% block content %}
+<section class="hero">
+  <h1>Tiny 중고거래 플랫폼</h1>
+  <p>안전하게 물건을 사고팔고, 대화하고, 송금하세요.</p>
+  <div class="cta">
+    <a class="btn" href="{{ url_for('auth.register') }}">회원가입</a>
+    <a class="btn btn-outline" href="{{ url_for('auth.login') }}">로그인</a>
+  </div>
+</section>
+{% endblock %}

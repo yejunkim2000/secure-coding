@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}홈{% endblock %}
+{% block content %}
+<section>
+  <div class="row-between">
+    <h2>최근 등록된 상품</h2>
+    <form method="get" action="{{ url_for('products.search') }}" class="search-inline">
+      <input class="input" type="text" name="q" placeholder="상품 검색" maxlength="100">
+      <button class="btn" type="submit">검색</button>
+    </form>
+  </div>
+
+  {% if products %}
+    <ul class="product-grid">
+      {% for p in products %}
+        <li class="product-card">
+          <a href="{{ url_for('products.detail', product_id=p.id) }}">
+            {% if p.image_filename %}
+              <img class="thumb" src="{{ url_for('static', filename='uploads/' ~ p.image_filename) }}" alt="상품 이미지">
+            {% else %}
+              <div class="thumb thumb-empty">이미지 없음</div>
+            {% endif %}
+            <div class="product-title">{{ p.title }}</div>
+            <div class="product-price">{{ '{:,}'.format(p.price) }}원</div>
+          </a>
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p class="muted">아직 등록된 상품이 없습니다.</p>
+  {% endif %}
+</section>
+{% endblock %}

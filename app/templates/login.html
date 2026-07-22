@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}로그인{% endblock %}
+{% block content %}
+<section class="card narrow">
+  <h2>로그인</h2>
+  <form method="post" novalidate>
+    {{ form.hidden_tag() }}
+    <label>{{ form.username.label }}</label>
+    {{ form.username(class="input", autocomplete="username") }}
+    {% for e in form.username.errors %}<p class="field-error">{{ e }}</p>{% endfor %}
+
+    <label>{{ form.password.label }}</label>
+    {{ form.password(class="input", autocomplete="current-password") }}
+    {% for e in form.password.errors %}<p class="field-error">{{ e }}</p>{% endfor %}
+
+    {{ form.submit(class="btn") }}
+  </form>
+  <p>계정이 없나요? <a href="{{ url_for('auth.register') }}">회원가입</a></p>
+</section>
+{% endblock %}

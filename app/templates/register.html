@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}회원가입{% endblock %}
+{% block content %}
+<section class="card narrow">
+  <h2>회원가입</h2>
+  <form method="post" novalidate>
+    {{ form.hidden_tag() }}
+    <label>{{ form.username.label }}</label>
+    {{ form.username(class="input", autocomplete="username") }}
+    {% for e in form.username.errors %}<p class="field-error">{{ e }}</p>{% endfor %}
+
+    <label>{{ form.password.label }}</label>
+    {{ form.password(class="input", autocomplete="new-password") }}
+    {% for e in form.password.errors %}<p class="field-error">{{ e }}</p>{% endfor %}
+    <p class="hint">최소 10자, 대문자·소문자·숫자를 포함해야 합니다.</p>
+
+    <label>{{ form.confirm.label }}</label>
+    {{ form.confirm(class="input", autocomplete="new-password") }}
+    {% for e in form.confirm.errors %}<p class="field-error">{{ e }}</p>{% endfor %}
+
+    {{ form.submit(class="btn") }}
+  </form>
+  <p>이미 계정이 있나요? <a href="{{ url_for('auth.login') }}">로그인</a></p>
+</section>
+{% endblock %}
